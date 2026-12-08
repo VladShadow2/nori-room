@@ -15,7 +15,7 @@ export function Hero() {
         </div>
         <div className="hero-mark" aria-hidden="true">
           <div className="hero-sun" />
-          <img className="hero-roll" src={heroRoll} alt="" width={640} height={640} />
+          <img className="hero-roll" src={heroRoll} alt="" width={720} height={658} />
         </div>
       </div>
       <div className="hero-stage">

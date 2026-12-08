@@ -185,7 +185,7 @@ h1, h2, .logo {
 .hero-roll {
   position: absolute;
   left: 50%;
-  top: 56%;
+  top: 50%;
   width: 78%;
   height: auto;
   transform: translate(-50%, -50%);
