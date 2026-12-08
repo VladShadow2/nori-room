@@ -23,6 +23,6 @@ npm run dev
 
 ## Фото
 
-Кадри каталогу лежать у `public/images/menu`. Шляхи збираються від `import.meta.env.BASE_URL`, тож вони працюють і в підпапці. Перший екран бере `src/assets/nori-room-hero.webp`: панорама двох рядів ролів на чорному камені. У «Овочевого рола» окремого кадру немає: `tempura.webp` з пакета показує креветку в паніровці, тож до овочевого рола його не прив’язано.
+Кадри каталогу лежать у `public/images/menu`. Шляхи збираються від `import.meta.env.BASE_URL`, тож вони працюють і в підпапці. Перший екран бере `src/assets/nori-room-hero.webp`: панорама двох рядів ролів на чорному камені. «Овочевий рол» використовує `public/images/menu/vegetable-roll.webp`.
 
 Публікація на GitHub Pages: workflow `.github/workflows/deploy-pages.yml`. У Actions збірка сама ставить `base` як `/назва-репозиторію/`. Локально шляхи відносні. У Settings → Pages джерело має бути GitHub Actions.

@@ -99,7 +99,7 @@ export const menu: MenuItem[] = [
     composition: 'Авокадо, огірок, солодкий перець, салат',
     portion: '8 шматочків · 210 г',
     priceKopiykas: 18900,
-    image: null,
+    image: catalogImage('vegetable-roll.webp'),
     imageAlt: 'Овочевий рол',
     available: true,
   },
