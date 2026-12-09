@@ -1,35 +1,37 @@
-import type { MenuCategory, MenuItem } from './types.ts'
+import type { MenuItem } from './types.ts'
 import { publicUrl } from './public-url.ts'
 
 export const categoryFilters = [
-  { id: 'all', label: 'Усе' },
-  { id: 'sets', label: 'Сети' },
-  { id: 'rolls', label: 'Роли' },
-  { id: 'drinks', label: 'Напої' },
+  { id: 'all', label: 'Усе', icon: 'all' },
+  { id: 'sets', label: 'Сети', icon: 'sets' },
+  { id: 'signature', label: 'Фірмові', icon: 'signature' },
+  { id: 'baked', label: 'Запечені', icon: 'baked' },
+  { id: 'dragons', label: 'Дракони', icon: 'dragons' },
+  { id: 'philadelphia', label: 'Філадельфія', icon: 'philadelphia' },
+  { id: 'california', label: 'Каліфорнія', icon: 'california' },
+  { id: 'bonito', label: 'Боніто', icon: 'bonito' },
+  { id: 'cucumber', label: 'Роли в огірку', icon: 'cucumber' },
+  { id: 'vegetarian', label: 'Вегетаріанські', icon: 'vegetarian' },
+  { id: 'maki', label: 'Макі', icon: 'maki' },
+  { id: 'nigiri', label: 'Суші нігірі', icon: 'nigiri' },
+  { id: 'mochi', label: 'Моті', icon: 'mochi' },
+  { id: 'salads', label: 'Салати', icon: 'salads' },
+  { id: 'drinks', label: 'Напої', icon: 'drinks' },
 ] as const
 
 export type MenuFilter = (typeof categoryFilters)[number]['id']
-
-const categoryLabels: Record<MenuCategory, string> = {
-  sets: 'Сети',
-  rolls: 'Роли',
-  drinks: 'Напої',
-}
-
-export function categoryLabel(category: MenuCategory): string {
-  return categoryLabels[category]
-}
+export type CategoryIconName = (typeof categoryFilters)[number]['icon']
 
 function catalogImage(file: string): string {
   return publicUrl(`images/menu/${file}`)
 }
 
-/** Умовне меню. Ціни в цілих копійках. */
+/** Умовне меню. Ціни в цілих копійках. Страва може належати кільком категоріям. */
 export const menu: MenuItem[] = [
   {
     id: 'set-kioto',
     name: 'Сет «Кіото»',
-    category: 'sets',
+    categories: ['sets', 'signature'],
     composition: 'Лосось, тунець, вугор, авокадо, огірок',
     portion: '32 шматочки · 960 г',
     priceKopiykas: 89900,
@@ -40,7 +42,7 @@ export const menu: MenuItem[] = [
   {
     id: 'set-nori',
     name: 'Сет «Норі»',
-    category: 'sets',
+    categories: ['sets'],
     composition: 'Лосось, креветка, вершковий сир, огірок',
     portion: '24 шматочки · 720 г',
     priceKopiykas: 74900,
@@ -51,7 +53,7 @@ export const menu: MenuItem[] = [
   {
     id: 'set-hosomaki',
     name: 'Сет «Хосомакі»',
-    category: 'sets',
+    categories: ['sets', 'maki'],
     composition: 'Лосось, тунець, огірок, авокадо',
     portion: '18 шматочків · 410 г',
     priceKopiykas: 42900,
@@ -62,7 +64,7 @@ export const menu: MenuItem[] = [
   {
     id: 'roll-filadelfiia',
     name: 'Філадельфія',
-    category: 'rolls',
+    categories: ['philadelphia'],
     composition: 'Лосось, вершковий сир, огірок',
     portion: '8 шматочків · 260 г',
     priceKopiykas: 32900,
@@ -71,9 +73,20 @@ export const menu: MenuItem[] = [
     available: true,
   },
   {
+    id: 'roll-zapechena-filadelfiia',
+    name: 'Запечена філадельфія',
+    categories: ['baked', 'philadelphia'],
+    composition: 'Лосось, вершковий сир, огірок, соус спайсі, сирна шапка',
+    portion: '8 шматочків · 280 г',
+    priceKopiykas: 35900,
+    image: catalogImage('baked-philadelphia.webp'),
+    imageAlt: 'Запечена філадельфія',
+    available: true,
+  },
+  {
     id: 'roll-kaliforniia',
     name: 'Каліфорнія',
-    category: 'rolls',
+    categories: ['california'],
     composition: 'Сурімі, авокадо, огірок, тобіко',
     portion: '8 шматочків · 230 г',
     priceKopiykas: 27900,
@@ -84,7 +97,7 @@ export const menu: MenuItem[] = [
   {
     id: 'roll-unagi',
     name: 'Унагі',
-    category: 'rolls',
+    categories: ['dragons'],
     composition: 'Вугор, огірок, соус унагі, кунжут',
     portion: '8 шматочків · 250 г',
     priceKopiykas: 34900,
@@ -93,9 +106,31 @@ export const menu: MenuItem[] = [
     available: true,
   },
   {
+    id: 'roll-bonito',
+    name: 'Боніто з лососем',
+    categories: ['bonito'],
+    composition: 'Лосось, вершковий сир, огірок, стружка тунця',
+    portion: '8 шматочків · 240 г',
+    priceKopiykas: 30900,
+    image: catalogImage('bonito.webp'),
+    imageAlt: 'Боніто з лососем',
+    available: true,
+  },
+  {
+    id: 'roll-v-ohirku',
+    name: 'Рол в огірку',
+    categories: ['cucumber'],
+    composition: 'Лосось, вершковий сир, авокадо, стрічка огірка',
+    portion: '8 шматочків · 220 г',
+    priceKopiykas: 26900,
+    image: catalogImage('cucumber-roll.webp'),
+    imageAlt: 'Рол в огірку',
+    available: true,
+  },
+  {
     id: 'roll-ovochevyi',
     name: 'Овочевий рол',
-    category: 'rolls',
+    categories: ['vegetarian', 'maki'],
     composition: 'Авокадо, огірок, солодкий перець, салат',
     portion: '8 шматочків · 210 г',
     priceKopiykas: 18900,
@@ -104,9 +139,42 @@ export const menu: MenuItem[] = [
     available: true,
   },
   {
+    id: 'nigiri-losos',
+    name: 'Нігірі з лососем',
+    categories: ['nigiri'],
+    composition: 'Лосось, рис для суші',
+    portion: '2 шматочки · 70 г',
+    priceKopiykas: 12900,
+    image: catalogImage('salmon-nigiri.webp'),
+    imageAlt: 'Нігірі з лососем',
+    available: true,
+  },
+  {
+    id: 'mochi-manho',
+    name: 'Моті манго',
+    categories: ['mochi'],
+    composition: 'Рисове тісто, пюре манго',
+    portion: '2 шт · 80 г',
+    priceKopiykas: 11900,
+    image: catalogImage('mango-mochi.webp'),
+    imageAlt: 'Моті манго',
+    available: true,
+  },
+  {
+    id: 'salad-chuka',
+    name: 'Салат чука',
+    categories: ['salads'],
+    composition: 'Водорості чука, горіховий соус, кунжут',
+    portion: '150 г',
+    priceKopiykas: 14900,
+    image: catalogImage('chuka.webp'),
+    imageAlt: 'Салат чука',
+    available: true,
+  },
+  {
     id: 'drink-zelenyi-chai',
     name: 'Зелений чай',
-    category: 'drinks',
+    categories: ['drinks'],
     composition: 'Сенча, без цукру',
     portion: '450 мл',
     priceKopiykas: 6500,
@@ -117,7 +185,7 @@ export const menu: MenuItem[] = [
   {
     id: 'drink-limonad',
     name: 'Лимонад юдзу',
-    category: 'drinks',
+    categories: ['drinks'],
     composition: 'Юдзу, газована вода, м’ята',
     portion: '400 мл',
     priceKopiykas: 8900,
@@ -129,4 +197,9 @@ export const menu: MenuItem[] = [
 
 export function findMenuItem(id: string): MenuItem | undefined {
   return menu.find((item) => item.id === id)
+}
+
+export function itemsInCategory(filter: MenuFilter): MenuItem[] {
+  if (filter === 'all') return menu
+  return menu.filter((item) => item.categories.includes(filter))
 }

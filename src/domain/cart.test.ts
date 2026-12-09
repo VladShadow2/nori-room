@@ -7,7 +7,7 @@ import { loadCart, priceLines, readCart, saveCart, setLineQuantity } from './car
 const salmon: MenuItem = {
   id: 'salmon',
   name: 'Лосось',
-  category: 'rolls',
+  categories: ['philadelphia'],
   composition: 'Лосось',
   portion: '8 шматочків',
   priceKopiykas: 10000,
@@ -109,17 +109,36 @@ describe('кошик', () => {
     assert.equal(priceLines([], [salmon]).ok, false)
   })
 
-  it('у демо-меню 9 позицій і одна недоступна', () => {
-    assert.equal(menu.length, 9)
-    assert.equal(new Set(menu.map((item) => item.id)).size, 9)
-    assert.equal(menu.filter((item) => !item.available).length, 1)
-    assert.equal(menu.filter((item) => item.category === 'sets').length, 3)
-    assert.equal(menu.filter((item) => item.category === 'rolls').length, 4)
-    assert.equal(menu.filter((item) => item.category === 'drinks').length, 2)
+  it('у демо-меню збережені ціни і кожна категорія має страву', () => {
+    assert.equal(menu.length, 15)
+    assert.equal(new Set(menu.map((item) => item.id)).size, menu.length)
+    assert.equal(menu.filter((item) => !item.available).map((item) => item.id).join(), 'set-hosomaki')
+    const prices: Record<string, number> = {
+      'set-kioto': 89900,
+      'set-nori': 74900,
+      'set-hosomaki': 42900,
+      'roll-filadelfiia': 32900,
+      'roll-kaliforniia': 27900,
+      'roll-unagi': 34900,
+      'roll-ovochevyi': 18900,
+      'drink-zelenyi-chai': 6500,
+      'drink-limonad': 8900,
+    }
+    for (const [id, price] of Object.entries(prices)) {
+      assert.equal(menu.find((item) => item.id === id)?.priceKopiykas, price)
+    }
+    const groups = ['sets', 'signature', 'baked', 'dragons', 'philadelphia', 'california', 'bonito', 'cucumber', 'vegetarian', 'maki', 'nigiri', 'mochi', 'salads', 'drinks'] as const
+    for (const group of groups) {
+      assert.ok(menu.some((item) => item.categories.includes(group)), group)
+    }
+    assert.equal(menu.filter((item) => item.categories.includes('sets')).length, 3)
+    assert.ok(menu.find((item) => item.id === 'roll-zapechena-filadelfiia')?.categories.includes('baked'))
+    assert.ok(menu.find((item) => item.id === 'roll-zapechena-filadelfiia')?.categories.includes('philadelphia'))
     for (const item of menu) {
       assert.equal(Number.isInteger(item.priceKopiykas), true)
       assert.ok(item.priceKopiykas > 0)
       assert.ok(item.portion.length > 0)
+      assert.ok(item.categories.length > 0)
     }
   })
 })

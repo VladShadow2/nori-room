@@ -15,7 +15,7 @@ const schedule = scheduleFromHours({
 const roll: MenuItem = {
   id: 'roll',
   name: 'Філадельфія',
-  category: 'rolls',
+  categories: ['philadelphia'],
   composition: 'Лосось',
   portion: '8 шматочків',
   priceKopiykas: 15000,

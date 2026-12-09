@@ -21,7 +21,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(88px + env(safe-area-inset-top));
+  scroll-padding-top: calc(72px + env(safe-area-inset-top));
   scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
@@ -92,6 +92,65 @@ h1, h2, .logo {
   background: #101010;
   border-bottom: 1px solid var(--line);
 }
+
+.header-winter {
+  padding-top: env(safe-area-inset-top);
+}
+
+.garland {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sprig {
+  position: absolute;
+  top: var(--t);
+  width: var(--w);
+  height: auto;
+  max-width: none;
+}
+
+.sprig:nth-child(even) { transform: scaleX(-1); }
+
+.garland span {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow: 0 0 8px rgba(255, 196, 96, 0.95);
+  animation: bulb 2.4s ease-in-out infinite;
+}
+
+.garland span:nth-of-type(1) { left: 6%; top: 10px; }
+.garland span:nth-of-type(2) { left: 16%; top: 22px; }
+.garland span:nth-of-type(3) { left: 27%; top: 8px; }
+.garland span:nth-of-type(4) { left: 38%; top: 18px; }
+.garland span:nth-of-type(5) { left: 49%; top: 12px; }
+.garland span:nth-of-type(6) { left: 58%; top: 24px; }
+.garland span:nth-of-type(7) { left: 69%; top: 9px; }
+.garland span:nth-of-type(8) { left: 78%; top: 20px; }
+.garland span:nth-of-type(9) { left: 88%; top: 11px; }
+.garland span:nth-of-type(10) { left: 94%; top: 18px; }
+.garland span:nth-of-type(11) { left: 32%; top: 26px; }
+.garland span:nth-of-type(12) { left: 72%; top: 16px; }
+
+.garland span:nth-of-type(4n + 2) { background: #fff4e8; animation-delay: 0.4s; }
+.garland span:nth-of-type(4n + 3) { background: #f0a35a; animation-delay: 0.8s; }
+.garland span:nth-of-type(4n + 4) { background: #ffe0a8; animation-delay: 1.2s; }
+
+.header-inner,
+.logo,
+.nav,
+.cart-button { position: relative; z-index: 2; }
 
 .header-inner {
   display: grid;
@@ -223,7 +282,49 @@ h1, h2, .logo {
   font-size: 1.05rem;
 }
 
-.hero-stage { background: var(--bg); }
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.snowfall {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: var(--rest, 20%);
+  opacity: 0.72;
+  background:
+    linear-gradient(#fff4e8, #fff4e8) center / 1.5px 100% no-repeat,
+    linear-gradient(#fff4e8, #fff4e8) center / 100% 1.5px no-repeat;
+  animation-name: snow-fall;
+  animation-duration: var(--fall, 14s);
+  animation-delay: var(--delay, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+}
+
+.flake::before,
+.flake::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fff4e8, #fff4e8) center / 1.5px 100% no-repeat;
+}
+
+.flake::before { transform: rotate(60deg); }
+.flake::after { transform: rotate(120deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flake { top: -12px; }
+}
 
 .hero-panorama {
   display: block;
@@ -299,7 +400,19 @@ h1, h2, .logo {
 
 .section {
   padding: 48px 0;
-  scroll-margin-top: calc(64px + env(safe-area-inset-top));
+  scroll-margin-top: 8px;
+}
+
+.menu-band {
+  scroll-margin-top: 8px;
+  background: var(--bg);
+}
+
+.section-head,
+.filter-row {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
 }
 
 .section-head { margin-bottom: 16px; }
@@ -310,28 +423,91 @@ h1, h2, .logo {
   line-height: 1;
 }
 
+.filter-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 16px;
+}
+
+.filter-arrow {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.filter-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .filters {
   display: flex;
+  flex: 1;
   flex-wrap: nowrap;
   gap: 8px;
   max-width: 100%;
-  margin: 0 0 16px;
+  min-width: 0;
+  margin: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  scroll-padding-inline: 4px;
+  touch-action: pan-x;
 }
 
 .filters::-webkit-scrollbar { display: none; }
 
 .filters button {
   flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 88px;
+  min-height: 84px;
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--bg);
   color: var(--ink);
   border-radius: 8px;
-  padding: 0 14px;
+  padding: 8px 12px;
   cursor: pointer;
+  font-size: 0.86rem;
   font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.category-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+}
+
+.category-icon svg {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.category-icon.is-line svg {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .filters button[aria-pressed='true'] {
@@ -776,8 +952,20 @@ input, select, textarea {
   .form-layout { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.7fr); align-items: start; }
 }
 
+@media (min-width: 701px) {
+  .filter-row.is-overflow .filter-arrow { display: inline-flex; }
+}
+
 @media (min-width: 1080px) {
   .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .garland { height: 20px; }
+  .sprig { width: calc(var(--w) * 0.46); top: calc(var(--t) * 0.46); }
+  .garland span { width: 4px; height: 4px; }
+  .garland span:nth-of-type(n + 8) { display: none; }
+  .snowfall .flake:nth-child(n + 9) { display: none; }
 }
 
 @media (max-width: 430px) {
@@ -808,6 +996,17 @@ input, select, textarea {
     margin: 0 0 18px auto;
     transform: none;
   }
+}
+
+@keyframes bulb {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 1; }
+}
+
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -8vh, 0); opacity: 0; }
+  12% { opacity: 0.8; }
+  100% { transform: translate3d(var(--drift, 12px), 108vh, 0); opacity: 0.15; }
 }
 
 @media (prefers-reduced-motion: reduce) {

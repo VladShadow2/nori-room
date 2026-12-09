@@ -8,6 +8,7 @@ import { Hero } from './components/Hero.tsx'
 import { MenuSection } from './components/MenuSection.tsx'
 import { PickupSection } from './components/PickupSection.tsx'
 import { formatMoney } from './domain/money.ts'
+import { SeasonalDecor } from './components/SeasonalDecor.tsx'
 import { focusSection } from './lib/motion.ts'
 
 export default function App() {
@@ -49,6 +50,7 @@ function Shell() {
   return (
     <>
       <div id="page" className={count > 0 ? 'page has-dock' : 'page'} inert={cartOpen ? true : undefined}>
+        <SeasonalDecor part="snow" />
         <Header cartOpen={cartOpen} onOpenCart={openCart} />
         <main id="top">
           <Hero />

@@ -1,9 +1,23 @@
-export type MenuCategory = 'sets' | 'rolls' | 'drinks'
+export type MenuCategory =
+  | 'sets'
+  | 'signature'
+  | 'baked'
+  | 'dragons'
+  | 'philadelphia'
+  | 'california'
+  | 'bonito'
+  | 'cucumber'
+  | 'vegetarian'
+  | 'maki'
+  | 'nigiri'
+  | 'mochi'
+  | 'salads'
+  | 'drinks'
 
 export type MenuItem = {
   id: string
   name: string
-  category: MenuCategory
+  categories: readonly MenuCategory[]
   composition: string
   portion: string
   priceKopiykas: number

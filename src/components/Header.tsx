@@ -1,6 +1,8 @@
 import { brand } from '../data/brand.ts'
+import { winterDecor } from '../data/season.ts'
 import { formatMoney } from '../domain/money.ts'
 import { useCart } from '../cart/useCart.ts'
+import { SeasonalDecor } from './SeasonalDecor.tsx'
 
 type HeaderProps = {
   cartOpen: boolean
@@ -12,10 +14,11 @@ export function Header({ cartOpen, onOpenCart }: HeaderProps) {
   const cartLabel = count > 0 ? `Кошик, ${count} шт, ${formatMoney(totalKopiykas)}` : 'Кошик'
 
   return (
-    <header className="header">
+    <header className={winterDecor ? 'header header-winter' : 'header'}>
       <a className="skip" href="#menu">
         До меню
       </a>
+      <SeasonalDecor part="garland" />
       <div className="wrap header-inner">
         <a className="logo" href="#top">
           {brand.name}
